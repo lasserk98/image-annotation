@@ -3,7 +3,13 @@
 // raw by item id; this file deliberately has no field for a correct answer,
 // and no scoring lives in this repository.
 //
-// Every item is required. All sections show one question per page.
+// Every item is required (except optional ones). All sections show one question per page.
+
+import { TOOL_SECTION } from './toolSurvey'
+
+// The tool-rating block is only asked during the pilot. Set to false (or
+// delete this line and the spread below) to drop it from the survey.
+export const INCLUDE_TOOL_SECTION = true
 
 export const POST_SURVEY = {
   version: "post-1",
@@ -31,7 +37,6 @@ export const POST_SURVEY = {
       id: "ai",
       perItem: true,
       title: "Qualitätsbewertung des KI-augmentierten Lehrvideos (Schulnoten 1–6)",
-      intro: "Bewertungsskala: 1 = sehr gut · 2 = gut · 3 = befriedigend · 4 = ausreichend · 5 = mangelhaft · 6 = ungenügend",
       items: [
         {"id": "ai.1", "type": "likert", "scale": "grade", "topic": "Bild-/Videoqualität", "text": "Wie bewerten Sie die Bildqualität des Videos (Auflösung, Schärfe, Sichtbarkeit des OP-Situs)?"},
         {"id": "ai.2", "type": "likert", "scale": "grade", "topic": "Tonqualität", "text": "Wie bewerten Sie die Tonqualität (Verständlichkeit des Kommentars, Nebengeräusche)?"},
@@ -44,12 +49,12 @@ export const POST_SURVEY = {
       id: "conv",
       perItem: true,
       title: "Qualitätsbewertung des konventionellen Lehrvideos (Schulnoten 1–6)",
-      intro: "Bewertungsskala: 1 = sehr gut · 2 = gut · 3 = befriedigend · 4 = ausreichend · 5 = mangelhaft · 6 = ungenügend",
       items: [
         {"id": "conv.1", "type": "likert", "scale": "grade", "topic": "Bild-/Videoqualität", "text": "Wie bewerten Sie die Bildqualität des Videos (Auflösung, Schärfe, Sichtbarkeit des OP-Situs)?"},
         {"id": "conv.2", "type": "likert", "scale": "grade", "topic": "Tonqualität", "text": "Wie bewerten Sie die Tonqualität (Verständlichkeit des Kommentars, Nebengeräusche)?"},
         {"id": "conv.3", "type": "likert", "scale": "grade", "topic": "Gesamtqualität", "text": "Wie bewerten Sie das Lehrvideo insgesamt?"},
       ],
     },
+    ...(INCLUDE_TOOL_SECTION ? [TOOL_SECTION] : []),
   ],
 }

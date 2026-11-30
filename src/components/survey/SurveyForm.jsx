@@ -86,6 +86,16 @@ export default function SurveyForm({ definition, answers, onAnswer, onSubmit, su
         </p>
       )}
 
+      {isLast && (
+        <p
+          className="text-sm mt-4 rounded-md px-3 py-2"
+          style={{ background: 'var(--danger-soft)', color: 'var(--text)', border: '1px solid var(--danger)' }}
+          role="note"
+        >
+          {t('survey.lastWarning')}
+        </p>
+      )}
+
       <div className="flex gap-2 justify-between mt-6">
         {index > 0 ? (
           <button type="button" onClick={goBack} className="toolbar-btn">

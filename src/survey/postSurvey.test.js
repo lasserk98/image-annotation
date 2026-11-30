@@ -23,9 +23,9 @@ function propertyNames(value, found = []) {
 }
 
 describe('post-survey definition', () => {
-  it('has a version and the three sections in the agreed order', () => {
+  it('has a version and the sections in the agreed order', () => {
     expect(POST_SURVEY.version).toBe('post-1')
-    expect(sections.map((s) => s.id)).toEqual(['post', 'ai', 'conv'])
+    expect(sections.map((s) => s.id)).toEqual(['post', 'ai', 'conv', 'tool'])
   })
 
   it('has 10 questionnaire items, 5 AI-video ratings and 3 conventional-video ratings', () => {
@@ -38,15 +38,15 @@ describe('post-survey definition', () => {
     expect(sections.every((s) => s.perItem === true)).toBe(true)
   })
 
-  it('uses unique item ids and makes every item required', () => {
+  it('uses unique item ids and makes every item required except the tool remark', () => {
     const ids = allItems.map((i) => i.id)
 
     expect(new Set(ids).size).toBe(ids.length)
-    expect(allItems.some((i) => i.optional)).toBe(false)
+    expect(allItems.filter((i) => i.optional).map((i) => i.id)).toEqual(['tool.5'])
   })
 
-  it('makes every item a Likert item on a defined scale', () => {
-    for (const item of allItems) {
+  it('makes every item a Likert item on a defined scale, except the tool remark', () => {
+    for (const item of allItems.filter((i) => i.id !== 'tool.5')) {
       expect(item.type, item.id).toBe('likert')
       expect(SCALES[item.scale], item.id).toBeDefined()
     }
@@ -89,7 +89,16 @@ describe('post-survey definition', () => {
 
     expect(ai.title).toBe('Qualitätsbewertung des KI-augmentierten Lehrvideos (Schulnoten 1–6)')
     expect(conv.title).toBe('Qualitätsbewertung des konventionellen Lehrvideos (Schulnoten 1–6)')
-    expect(ai.intro).toMatch(/^Bewertungsskala: 1 = sehr gut/)
+    expect(ai.intro).toBeUndefined()
+    expect(conv.intro).toBeUndefined()
+  })
+
+  it('ends with the pilot tool rating, whose last item is an optional remark', () => {
+    const tool = sections[3]
+
+    expect(tool.title).toBe('Qualitätsbewertung des Annotationsprogramms zur Bearbeitung der Annotationsaufgabe (Schulnoten 1–6)')
+    expect(tool.items.slice(0, 4).every((i) => i.type === 'likert' && i.scale === 'grade')).toBe(true)
+    expect(tool.items[4]).toMatchObject({ id: 'tool.5', type: 'text', optional: true })
   })
 
   it('contains no property that could hold an answer key or a score', () => {

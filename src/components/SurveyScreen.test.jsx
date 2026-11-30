@@ -169,6 +169,17 @@ describe('SurveyScreen', () => {
     expect(screen.queryByRole('button', { name: 'Submit and start' })).not.toBeInTheDocument()
   })
 
+  it('warns on the last page only that answers cannot be changed afterwards', () => {
+    renderSurvey({ ...answersFor(DEMO), ...answersFor(PRE) })
+    expect(screen.queryByRole('note')).not.toBeInTheDocument()
+    for (const item of MC.items.slice(0, 9)) {
+      fill({ items: [item] })
+      next()
+    }
+
+    expect(screen.getByRole('note')).toHaveTextContent('can no longer be changed')
+  })
+
   it('does not submit with the last knowledge question unanswered', () => {
     renderSurvey({ ...answersFor(DEMO), ...answersFor(PRE) })
     for (const item of MC.items.slice(0, 9)) {

@@ -212,7 +212,7 @@ describe('App', () => {
       rtl.fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
 
       expect(screen.queryByRole('heading', { name: CONSENT_TEXT.title })).not.toBeInTheDocument()
-      expect(screen.getByText('Part 1 of 3 · Question 1 of 10')).toBeInTheDocument()
+      expect(screen.getByText('Part 1 of 4 · Question 1 of 10')).toBeInTheDocument()
       answerPages(helpers(), POST_SURVEY)
 
       expect(screen.getByRole('button', { name: '⬇ Export' })).toBeInTheDocument()
@@ -231,7 +231,7 @@ describe('App', () => {
 
       const screen = await renderApp('phase2', { id: 'P-9' })
 
-      expect(screen.getByText('Part 1 of 3 · Question 3 of 10')).toBeInTheDocument()
+      expect(screen.getByText('Part 1 of 4 · Question 3 of 10')).toBeInTheDocument()
     })
 
     it('does not pick up the phase 1 session of the same participant in the same browser', async () => {
