@@ -106,7 +106,7 @@ describe('ImageGallery in a study phase', () => {
   ])('tells the participant which image to load in %s', async (phase, name) => {
     const screen = await renderPhaseGallery(phase)
 
-    expect(screen.getByText(`Load the image “${name}” that you downloaded.`)).toBeInTheDocument()
+    expect(screen.getByText(`Load the image “${name}” that you downloaded (see email).`)).toBeInTheDocument()
   })
 
   it('names no image in phase 3, where the image is not decided yet', async () => {

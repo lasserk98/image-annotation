@@ -23,11 +23,11 @@ const SHORTCUT_KEYS = [
 ]
 
 // Creators set up classes freely and choose their own export file name, so
-// steps 1 and 8 read differently for them than for participants (whose
+// steps 1, 2 and 8 read differently for them than for participants (whose
 // classes are fixed).
 const STEP_KEYS = [
   isCreatorVariant ? 'usage.creator.step1' : 'usage.study.step1',
-  'usage.step2',
+  isCreatorVariant ? 'usage.step2' : 'usage.study.step2',
   isCreatorVariant ? 'usage.creator.step3' : 'usage.step3',
   'usage.step4',
   'usage.step5',
