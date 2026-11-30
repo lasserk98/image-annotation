@@ -41,7 +41,7 @@ describe('ClassPicker in a study phase', () => {
     expect(screen.getByText('18')).toBeInTheDocument()
     expect(screen.getByText('Stapes')).toBeInTheDocument()
     expect(screen.getByText('Chorda tympani')).toBeInTheDocument()
-    expect(screen.getByText('langer Ambossschenkel')).toBeInTheDocument()
+    expect(screen.getByText('Langer Ambossschenkel')).toBeInTheDocument()
   })
 
   it('shows the class names without any numbers next to them', async () => {
